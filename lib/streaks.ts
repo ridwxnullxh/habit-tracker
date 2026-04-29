@@ -1,5 +1,3 @@
-import { type Habit } from "@/types";
-
 export function calculateCurrentStreak(
   completions: string[],
   today?: string,
