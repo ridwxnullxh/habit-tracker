@@ -49,9 +49,14 @@ export default function HabitCard({ habit, onUpdate, onDelete }: Props) {
     return (
       <div
         data-testid={`habit-card-${slug}`}
-        className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm"
+        className="bg-white border border-[#e5e5e5] rounded-2xl p-6"
       >
-        <h3 className="font-semibold text-gray-800 mb-4">Edit habit</h3>
+        <p
+          className="text-base font-normal text-[#0a0a0a] mb-4"
+          style={{ fontFamily: "'DM Serif Display', Georgia, serif" }}
+        >
+          Edit habit
+        </p>
         <HabitForm
           initial={{ name: habit.name, description: habit.description }}
           onSave={handleEdit}
@@ -65,13 +70,15 @@ export default function HabitCard({ habit, onUpdate, onDelete }: Props) {
     return (
       <div
         data-testid={`habit-card-${slug}`}
-        className="bg-white border border-red-200 rounded-2xl p-5 shadow-sm"
+        className="bg-white border border-[#ba1a1a]/30 rounded-2xl p-6"
       >
-        <p className="text-sm text-gray-700 mb-4">
-          Are you sure you want to delete{" "}
-          <span className="font-semibold">{habit.name}</span>? This cannot be
-          undone.
+        <p
+          className="text-base font-normal text-[#0a0a0a] mb-1"
+          style={{ fontFamily: "'DM Serif Display', Georgia, serif" }}
+        >
+          Delete {habit.name}?
         </p>
+        <p className="text-sm text-[#ba1a1a] mb-5">This cannot be undone.</p>
         <div className="flex gap-3">
           <button
             onClick={() => setConfirmDelete(false)}
